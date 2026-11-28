@@ -1,58 +1,130 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Perpustakaan Sederhana
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi berbasis web untuk membantu pengelolaan kegiatan perpustakaan, mulai dari data buku dan anggota hingga transaksi peminjaman dan pengembalian.
 
-## About Laravel
+## Fitur Aplikasi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Login dan logout pengguna.
+- Dashboard untuk melihat ringkasan informasi perpustakaan.
+- Pengelolaan kategori buku.
+- Pengelolaan data dan stok buku.
+- Pengelolaan data anggota.
+- Pencatatan peminjaman dan pengembalian buku, termasuk pembaruan stok.
+- Hak akses berdasarkan peran:
+  - **Admin** dapat mengelola kategori, buku, anggota, peminjaman, serta akun pengguna.
+  - **Petugas** dapat mengelola buku, anggota, serta peminjaman dan pengembalian.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi yang Digunakan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3 atau lebih baru
+- Laravel 13
+- MySQL
+- Composer 2.10 atau lebih baru
+- HTML, CSS, dan Blade
 
-## Learning Laravel
+## Persyaratan Sistem
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.3+ beserta ekstensi PHP yang dibutuhkan Laravel, termasuk `pdo_mysql`.
+- Composer 2.10+.
+- MySQL Server dan klien MySQL.
+- Git untuk mengambil kode proyek.
+- Browser web modern.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Instalasi dan Konfigurasi
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. Clone repositori dan masuk ke direktori proyek:
 
-## Agentic Development
+   ```bash
+   git clone https://github.com/amirulSanz17/Sistem-Informasi-Perpustakaan.git
+   cd Sistem-Informasi-Perpustakaan
+   ```
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+2. Pasang dependensi PHP:
 
-```bash
-composer require laravel/boost --dev
+   ```bash
+   composer install
+   ```
 
-php artisan boost:install
-```
+3. Buat database MySQL, misalnya `library_system`, lalu buat file `.env` di direktori utama proyek. Proyek ini tidak menyertakan `.env.example`; isi konfigurasi minimal berikut dan sesuaikan dengan MySQL lokal Anda:
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+   ```dotenv
+   APP_NAME="Sistem Informasi Perpustakaan Sederhana"
+   APP_ENV=local
+   APP_KEY=
+   APP_DEBUG=true
+   APP_URL=http://127.0.0.1:8000
 
-## Contributing
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=library_system
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. Buat application key dan jalankan migrasi:
 
-## Code of Conduct
+   ```bash
+   php artisan key:generate
+   php artisan migrate
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+5. Seeder data awal perlu dijalankan secara terpisah. Jalankan kategori sebelum buku:
 
-## Security Vulnerabilities
+   ```bash
+   php artisan db:seed --class="Database\Seeders\CategorySeeder"
+   php artisan db:seed --class="Database\Seeders\BookSeeder"
+   php artisan db:seed --class="Database\Seeders\MemberSeeder"
+   php artisan db:seed --class="Database\Seeders\UserSeeder"
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   Seeder di atas menambahkan data contoh kategori, buku, anggota, serta akun demo. `php artisan migrate --seed` saja tidak menjalankan semua seeder tersebut.
 
-## License
+6. Jalankan aplikasi:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```bash
+   php artisan serve
+   ```
+
+   Buka `http://127.0.0.1:8000` di browser.
+
+## Akun Demo
+
+Akun berikut dibuat oleh `UserSeeder` untuk pengujian lokal:
+
+| Peran | Email | Password |
+|---|---|---|
+| Admin | `admin@gmail.com` | `admin123` |
+| Petugas | `petugas@gmail.com` | `petugas123` |
+
+Kredensial ini hanya untuk demo lokal. Jangan gunakan di lingkungan produksi; ganti atau hapus akun demo sebelum aplikasi dipublikasikan.
+
+## Screenshot Aplikasi
+
+### 1. Halaman Login
+![Halaman Login](screenshots/login.png)
+
+### 2. Dashboard
+![Dashboard](screenshots/dashboard1.png)
+![Dashboard](screenshots/dashboard2.png)
+
+### 3. Pengelolaan Buku
+![Halaman Buku](screenshots/books.png)
+
+### 3. Pengelolaan Kaategori
+![Halaman Caategories](screenshots/categories.png)
+
+### 4. Pengelolaan Anggota
+![Halaman Anggota](screenshots/members.png)
+
+### 5. Pengelolaan Peminjaman
+![Halaman Peminjaman](screenshots/borrowings.png)
+
+### 5. Pengelolaan User
+![Halaman Users](screenshots/users.png)
+
+## Identitas Pemilik Projek
+
+**Amirul Ichsandina**
+**Annisa Annastia**
+**Arzetti Nisa Zarika**
