@@ -125,6 +125,6 @@ Kredensial ini hanya untuk demo lokal. Jangan gunakan di lingkungan produksi; ga
 
 ## Identitas Pemilik Projek
 
-**Amirul Ichsandina**
-**Annisa Annastia**
-**Arzetti Nisa Zarika**
+- **Amirul Ichsandina**
+- **Annisa Annastia**
+- **Arzetti Nisa Zarika**
