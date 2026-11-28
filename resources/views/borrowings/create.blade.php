@@ -126,51 +126,56 @@
                     + Tambah Buku
                 </button>
             </div>
-            @php
-                $oldItems = old('items', [
-                    ['book_id' => '', 'quantity' => 1]
-                ]);
-            @endphp
-            <div id="book-items">
-                @foreach ($oldItems as $index => $oldItem)
-                    <div class="book-item">
-                        <div class="form-group book-select">
-                            <label>Buku</label>
-                            <select
-                                name="items[{{ $index }}][book_id]"
-                                required
-                            >
-                                <option value="">-- Pilih Buku --</option>
-                                @foreach ($books as $book)
-                                    <option
-                                        value="{{ $book->id }}"
-                                        {{ ($oldItem['book_id'] ?? '') == $book->id ? 'selected' : '' }}
-                                    >
-                                        {{ $book->title }}
-                                        (Stok: {{ $book->stock }})
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="form-group quantity-group">
-                            <label>Jumlah</label>
-                            <input
-                                type="number"
-                                name="items[{{ $index }}][quantity]"
-                                value="{{ $oldItem['quantity'] ?? 1 }}"
-                                min="1"
-                                required
-                            >
-                        </div>
-                        <button
-                            type="button"
-                            class="btn btn-remove"
+        @php
+            $oldItems = old('items', [
+                ['book_id' => '', 'quantity' => 1]
+            ]);
+        @endphp
+        <div id="book-items">
+            @foreach ($oldItems as $index => $oldItem)
+                @php
+                    $selectedBook = $books->firstWhere(
+                        'id',
+                        $oldItem['book_id'] ?? null
+                    );
+                @endphp
+                <div class="book-item">
+                    <div class="form-group book-select">
+                        <label>Buku</label>
+                        <input
+                            type="text"
+                            class="book-search-input"
+                            placeholder="Cari judul buku..."
+                            autocomplete="off"
+                            value="{{ $selectedBook?->title ?? '' }}"
+                            required
                         >
-                            Hapus
-                        </button>
+                        <input
+                            type="hidden"
+                            class="book-id-input"
+                            name="items[{{ $index }}][book_id]"
+                            value="{{ $oldItem['book_id'] ?? '' }}"
+                        >
+                        <div class="book-search-results"></div>
                     </div>
-                @endforeach
-            </div>
+                    <div class="form-group quantity-group">
+                        <label>Jumlah</label>
+                        <input
+                            type="number"
+                            name="items[{{ $index }}][quantity]"
+                            value="{{ $oldItem['quantity'] ?? 1 }}"
+                            min="1"
+                            required
+                        >
+                    </div>
+                    <button
+                        type="button"
+                        class="btn btn-remove"
+                    >
+                        Hapus
+                    </button>
+                </div>
+            @endforeach
         </div>
 
         <div class="form-actions">
@@ -188,65 +193,133 @@
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const searchInput = document.getElementById('member_search');
-    const memberResults = document.querySelectorAll('.member-result');
-    const emptyMessage = document.getElementById('member-empty');
 
-    searchInput.addEventListener('input', function () {
+document.addEventListener('DOMContentLoaded', function () {
+
+// Searching Informasi Anggota
+const memberSearch = document.getElementById('member_search');
+const memberList = document.getElementById('member-list');
+const memberEmpty = document.getElementById('member-empty');
+
+if (memberSearch && memberList) {
+    memberSearch.addEventListener('input', function () {
         const keyword = this.value.toLowerCase().trim();
+        const members = memberList.querySelectorAll('.member-result');
         let found = 0;
-        memberResults.forEach(function (member) {
-            const name = member.dataset.name;
+        members.forEach(function (member) {
+            const name = member.dataset.name || '';
             const match = name.includes(keyword);
             member.style.display = match ? 'flex' : 'none';
             if (match) {
                 found++;
             }
         });
-        emptyMessage.hidden = found !== 0;
-    });
 
-    const memberSearch = document.getElementById('member_search');
-    const memberList = document.querySelector('.member-list');
-
-    memberSearch.addEventListener('input', function () {
-        const keyword = this.value.toLowerCase().trim();
-        const members = document.querySelectorAll('.member-result');
-        let found = 0;
-        members.forEach(function (member) {
-            const name = member.querySelector('span').textContent.toLowerCase();
-            if (keyword !== '' && name.includes(keyword)) {
-                member.style.display = 'flex';
-                found++;
-            } else {
-                member.style.display = 'none';
-            }
-        });
+        // Tampilkan daftar jika ada kata pencarian dan hasil ditemukan
         if (keyword !== '' && found > 0) {
             memberList.classList.add('show');
         } else {
             memberList.classList.remove('show');
         }
-    });
 
+        // Tampilkan pesan jika anggota tidak ditemukan
+        if (memberEmpty) {
+            memberEmpty.hidden = keyword === '' || found > 0;
+        }
+    });
+}
+
+    // Ambil data buku dari laravel
+    const availableBooks = @json(
+        $books->map(function ($book) {
+            return [
+                'id' => $book->id,
+                'title' => $book->title,
+                'stock' => $book->stock
+            ];
+        })->values()
+    );
+
+    // Elemen Daftar Buku
     let bookIndex = {{ count($oldItems) }};
+
     const addBookButton = document.getElementById('add-book');
     const bookContainer = document.getElementById('book-items');
+
+    // Fungsi Pencarian Buku
+    function searchBooks(input) {
+
+        const item = input.closest('.book-item');
+        const hiddenInput = item.querySelector('.book-id-input');
+        const results = item.querySelector('.book-search-results');
+        const keyword = input.value.toLowerCase().trim();
+
+        // Hapus ID buku sebelumnya jika input berubah
+        hiddenInput.value = '';
+        results.innerHTML = '';
+        if (keyword === '') {
+            results.style.display = 'none';
+            return;
+        }
+
+        const filteredBooks = availableBooks.filter(function (book) {
+            return book.title.toLowerCase().includes(keyword);
+        });
+
+        if (filteredBooks.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'book-not-found';
+            empty.textContent = 'Buku tidak ditemukan.';
+            results.appendChild(empty);
+        } else {
+            filteredBooks.forEach(function (book) {
+                const option = document.createElement('button');
+                option.type = 'button';
+                option.className = 'book-option';
+                const title = document.createElement('span');
+                title.textContent = book.title;
+                const stock = document.createElement('small');
+                stock.textContent = 'Stok tersedia: ' + book.stock;
+                option.appendChild(title);
+                option.appendChild(stock);
+                option.addEventListener('click', function () {
+                    input.value = book.title;
+                    hiddenInput.value = book.id;
+                    results.style.display = 'none';
+                });
+                results.appendChild(option);
+            });
+        }
+        results.style.display = 'block';
+    }
+
+    // Event Pencarian Buku
+    bookContainer.addEventListener('input', function (event) {
+        if (event.target.classList.contains('book-search-input')) {
+            searchBooks(event.target);
+        }
+    });
+
+    // Pencarian Buku
     addBookButton.addEventListener('click', function () {
         const item = document.createElement('div');
         item.className = 'book-item';
         item.innerHTML = `
             <div class="form-group book-select">
                 <label>Buku</label>
-                <select name="items[${bookIndex}][book_id]" required>
-                    <option value="">-- Pilih Buku --</option>
-                    @foreach ($books as $book)
-                        <option value="{{ $book->id }}">
-                            {{ $book->title }} (Stok: {{ $book->stock }})
-                        </option>
-                    @endforeach
-                </select>
+                <input
+                    type="text"
+                    class="book-search-input"
+                    placeholder="Cari judul buku..."
+                    autocomplete="off"
+                    required
+                >
+                <input
+                    type="hidden"
+                    class="book-id-input"
+                    name="items[${bookIndex}][book_id]"
+                >
+                <div class="book-search-results"></div>
             </div>
             <div class="form-group quantity-group">
                 <label>Jumlah</label>
@@ -266,6 +339,7 @@ document.addEventListener('DOMContentLoaded', function () {
         bookIndex++;
     });
 
+    // Hapus Buku Pilihan
     bookContainer.addEventListener('click', function (event) {
         if (!event.target.classList.contains('btn-remove')) {
             return;
@@ -276,7 +350,29 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         event.target.closest('.book-item').remove();
     });
+
+    // Validasi Sebelum Submit
+    document.getElementById('borrowingForm').addEventListener('submit', function (event) {
+        const bookItems = bookContainer.querySelectorAll('.book-item');
+        for (const item of bookItems) {
+            const bookId = item.querySelector('.book-id-input').value;
+            if (!bookId) {
+                event.preventDefault();
+                alert('Silakan cari dan pilih buku terlebih dahulu.');
+                item.querySelector('.book-search-input').focus();
+                return;
+            }
+        }
+    });
+
+    // Tutup Hasil Pencariana
+    document.addEventListener('click', function (event) {
+        if (!event.target.closest('.book-select')) {
+            document.querySelectorAll('.book-search-results').forEach(function (result) {
+                result.style.display = 'none';
+            });
+        }
+    });
 });
 </script>
-
 @endsection

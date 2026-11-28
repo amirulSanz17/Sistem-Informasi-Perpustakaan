@@ -76,7 +76,6 @@
 
     <script>
         const menuToggle = document.getElementById('menuToggle');
-        const menuToggle = document.getElementById('menuToggle');
         const appMenu = document.getElementById('appMenu');
 
         if (menuToggle && appMenu) {

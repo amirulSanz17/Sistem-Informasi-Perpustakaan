@@ -1,10 +1,40 @@
+
+/* =========================================
+   ROOT & GLOBAL
+========================================= */
+
+:root {
+    --prussian: #032A42;
+    --columbia: #D1E2F3;
+    --beige: #F0F0DC;
+    --wheat: #F0D8B6;
+    --lion: #B3926F;
+    --lion-dark: #8C6A4D;
+
+    --text-muted: #526777;
+    --border-color: #D1E2F3;
+    --danger: #8B3030;
+    --danger-bg: #FBEAEA;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE CONTAINER
+========================================= */
+
 .borrowings-page {
     max-width: 1100px;
     margin: 0 auto;
     padding: 30px 20px;
-    color: #032A42;
-    box-sizing: border-box;
+    color: var(--prussian);
 }
+
+/* =========================================
+   PAGE HEADER
+========================================= */
 
 .page-header {
     display: flex;
@@ -16,55 +46,93 @@
 
 .page-title {
     margin: 0 0 8px;
-    color: #032A42;
+    color: var(--prussian);
     font-size: 28px;
     font-weight: 700;
 }
 
 .page-description {
     margin: 0;
-    color: #526777;
+    color: var(--text-muted);
     font-size: 14px;
     line-height: 1.6;
 }
+
+/* =========================================
+   BUTTON GLOBAL
+========================================= */
 
 .btn {
     display: inline-flex;
     justify-content: center;
     align-items: center;
     gap: 7px;
+
     padding: 11px 17px;
+
     border: none;
     border-radius: 8px;
+
     font: inherit;
     font-size: 14px;
     font-weight: 600;
+
     text-decoration: none;
     cursor: pointer;
+
     transition: 0.2s ease;
-    box-sizing: border-box;
 }
 
 .btn-back {
     color: #FFFFFF;
-    background: #B3926F;
+    background: var(--lion);
 }
 
 .btn-back:hover {
-    background: #967653;
+    background: var(--lion-dark);
 }
+
+.btn-add {
+    flex-shrink: 0;
+    color: #FFFFFF;
+    background: var(--prussian);
+}
+
+.btn-add:hover {
+    background: #064667;
+}
+
+.btn-remove {
+    min-height: 44px;
+    padding: 10px 15px;
+
+    color: var(--danger);
+    background: var(--danger-bg);
+    border: 1px solid #EBCACA;
+}
+
+.btn-remove:hover {
+    color: #FFFFFF;
+    background: var(--danger);
+}
+
+/* =========================================
+   ALERT
+========================================= */
 
 .alert {
     padding: 13px 18px;
     margin-bottom: 20px;
+
     border-radius: 8px;
+
     font-size: 14px;
     line-height: 1.6;
 }
 
 .alert-error {
-    color: #8B3030;
-    background: #FBEAEA;
+    color: var(--danger);
+    background: var(--danger-bg);
     border: 1px solid #F2D0D0;
 }
 
@@ -73,27 +141,32 @@
     padding-left: 20px;
 }
 
+/* =========================================
+   FORM CONTAINER
+========================================= */
+
 .borrowing-form {
     padding: 30px;
+
     background: #FFFFFF;
     border-radius: 14px;
+
     box-shadow: 0 8px 24px rgba(3, 42, 66, 0.08);
 }
 
 .form-section {
     margin-bottom: 30px;
-    padding-bottom: 0;
     border-bottom: none;
 }
 
 .form-section:last-of-type {
     margin-bottom: 0;
-    border-bottom: none;
 }
 
 .form-section h3 {
     margin: 0 0 20px;
-    color: #032A42;
+
+    color: var(--prussian);
     font-size: 19px;
     font-weight: 700;
 }
@@ -109,46 +182,61 @@
 .form-group > label {
     display: block;
     margin-bottom: 8px;
-    color: #032A42;
+
+    color: var(--prussian);
     font-size: 14px;
     font-weight: 600;
 }
 
+/* =========================================
+   INPUT GLOBAL
+========================================= */
+
 .form-group input:not([type="radio"]),
 .form-group select {
     display: block;
+
     width: 100%;
     min-height: 44px;
+
     padding: 11px 12px;
-    border: 1px solid #B3926F;
+
+    border: 1px solid var(--lion);
     border-radius: 8px;
+
     font: inherit;
     font-size: 14px;
-    color: #032A42;
+
+    color: var(--prussian);
     background: #FFFFFF;
-    box-sizing: border-box;
+
     transition: 0.2s ease;
 }
 
 .form-group input:not([type="radio"]):focus,
 .form-group select:focus {
-    outline: 2px solid #D1E2F3;
-    border-color: #032A42;
+    outline: 2px solid var(--columbia);
+    border-color: var(--prussian);
 }
 
 .form-group input[readonly] {
-    background: #F0F0DC;
-    color: #526777;
+    background: var(--beige);
+    color: var(--text-muted);
     cursor: not-allowed;
 }
 
 .form-group small {
     display: block;
     margin-top: 7px;
+
     color: #71818C;
     font-size: 12px;
     line-height: 1.5;
 }
+
+/* =========================================
+   MEMBER SEARCH
+========================================= */
 
 #member_search {
     background: #FFFFFF;
@@ -158,7 +246,9 @@
     display: none;
     flex-direction: column;
     gap: 6px;
+
     margin-top: 10px;
+
     max-height: 180px;
     overflow-y: auto;
 }
@@ -171,37 +261,44 @@
     display: flex;
     align-items: center;
     gap: 12px;
+
     margin: 0;
     padding: 11px 14px;
-    border: 1px solid #D1E2F3;
+
+    border: 1px solid var(--columbia);
     border-radius: 8px;
+
     background: #F8FAFB;
+
     cursor: pointer;
     transition: 0.2s ease;
 }
 
 .member-result:hover {
-    background: #F0F0DC;
-    border-color: #B3926F;
+    background: var(--beige);
+    border-color: var(--lion);
 }
 
 .member-result.selected {
     background: #EAF2F8;
-    border-color: #032A42;
+    border-color: var(--prussian);
 }
 
 .member-result input[type="radio"] {
     flex: 0 0 18px;
+
     width: 18px;
     height: 18px;
     min-height: 18px;
+
     margin: 0;
-    accent-color: #032A42;
+
+    accent-color: var(--prussian);
     cursor: pointer;
 }
 
 .member-result span {
-    color: #032A42;
+    color: var(--prussian);
     font-size: 14px;
     font-weight: 500;
 }
@@ -210,10 +307,13 @@
 .member-not-found {
     margin-top: 8px;
     padding: 10px 13px;
+
     border: 1px solid #F2D0D0;
     border-radius: 8px;
-    background: #FBEAEA;
-    color: #8B3030;
+
+    background: var(--danger-bg);
+    color: var(--danger);
+
     font-size: 13px;
 }
 
@@ -221,11 +321,16 @@
     display: none;
 }
 
+/* =========================================
+   BOOK SECTION HEADER
+========================================= */
+
 .section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+
     margin-bottom: 20px;
 }
 
@@ -235,10 +340,15 @@
 
 .section-header p {
     margin: 0;
-    color: #526777;
+
+    color: var(--text-muted);
     font-size: 13px;
     line-height: 1.5;
 }
+
+/* =========================================
+   BOOK ITEMS
+========================================= */
 
 #book-items {
     display: flex;
@@ -251,9 +361,11 @@
     grid-template-columns: minmax(0, 1fr) 140px auto;
     align-items: end;
     gap: 15px;
+
     padding: 18px;
+
     background: #F8FAFB;
-    border: 1px solid #D1E2F3;
+    border: 1px solid var(--columbia);
     border-radius: 10px;
 }
 
@@ -266,46 +378,160 @@
     min-width: 0;
 }
 
-.btn-add {
-    flex-shrink: 0;
-    color: #FFFFFF;
-    background: #032A42;
+/* =========================================
+   BOOK SEARCH INPUT
+========================================= */
+
+.book-select {
+    position: relative;
+    min-width: 0;
 }
 
-.btn-add:hover {
-    background: #064667;
-}
-
-.btn-remove {
+.book-search-input {
+    width: 100%;
     min-height: 44px;
-    padding: 10px 15px;
-    color: #8B3030;
-    background: #FBEAEA;
-    border: 1px solid #EBCACA;
+
+    padding: 11px 13px;
+
+    border: 1px solid var(--lion);
+    border-radius: 8px;
+
+    background: #FFFFFF;
+    color: var(--prussian);
+
+    font-size: 14px;
+    outline: none;
+
+    transition: 0.2s ease;
 }
 
-.btn-remove:hover {
-    color: #FFFFFF;
-    background: #8B3030;
+.book-search-input:focus {
+    outline: 2px solid var(--columbia);
+    border-color: var(--prussian);
 }
+
+.book-search-input::placeholder {
+    color: #9AA8B1;
+}
+
+/* =========================================
+   BOOK SEARCH RESULTS
+========================================= */
+
+.book-search-results {
+    display: none;
+
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+
+    z-index: 100;
+
+    max-height: 220px;
+    overflow-y: auto;
+
+    background: #FFFFFF;
+
+    border: 1px solid #D9C4AA;
+    border-radius: 8px;
+
+    box-shadow: 0 5px 15px rgba(3, 42, 66, 0.12);
+}
+
+.book-option {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    width: 100%;
+    padding: 12px 14px;
+
+    border: none;
+    border-bottom: 1px solid #F0E8DE;
+
+    background: #FFFFFF;
+    color: var(--prussian);
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.book-option:last-child {
+    border-bottom: none;
+}
+
+.book-option:hover {
+    background: var(--beige);
+}
+
+.book-option span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.book-option small {
+    color: var(--lion-dark);
+    font-size: 11px;
+}
+
+.book-not-found {
+    padding: 13px;
+
+    color: var(--danger);
+    font-size: 13px;
+}
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
 
 .form-actions {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
+
     margin-top: 25px;
     padding-top: 22px;
+
     border-top: 1px solid #E5E9EC;
 }
 
 .btn-primary {
     color: #FFFFFF;
-    background: #032A42;
+    background: var(--prussian);
 }
 
 .btn-primary:hover {
     background: #064667;
 }
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .borrowings-page {
+        padding: 25px 16px;
+    }
+
+    .borrowing-form {
+        padding: 25px;
+    }
+
+    .book-item {
+        grid-template-columns: minmax(0, 1fr) 120px auto;
+        gap: 12px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
 
 @media (max-width: 700px) {
 
@@ -316,19 +542,34 @@
     .page-header {
         align-items: flex-start;
         flex-direction: column;
+        gap: 14px;
     }
 
     .page-title {
         font-size: 24px;
     }
 
+    .page-description {
+        font-size: 13px;
+    }
+
     .borrowing-form {
-        padding: 20px;
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    .form-section {
+        margin-bottom: 25px;
+    }
+
+    .form-section h3 {
+        font-size: 17px;
     }
 
     .section-header {
         align-items: flex-start;
         flex-direction: column;
+        gap: 12px;
     }
 
     .btn-add {
@@ -336,8 +577,14 @@
     }
 
     .book-item {
-        grid-template-columns: 1fr;
-        gap: 13px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+
+        padding: 15px;
+    }
+
+    .book-search-results {
+        max-height: 180px;
     }
 
     .btn-remove {
@@ -346,9 +593,43 @@
 
     .form-actions {
         flex-direction: column-reverse;
+        gap: 10px;
     }
 
     .form-actions .btn {
         width: 100%;
     }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .borrowings-page {
+        padding: 16px 10px;
+    }
+
+    .borrowing-form {
+        padding: 17px 12px;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .book-item {
+        padding: 12px;
+    }
+
+    .form-group input:not([type="radio"]) {
+        font-size: 13px;
+    }
+
+    .btn {
+        font-size: 13px;
+    }
+
 }
