@@ -1,6 +1,10 @@
 # Sistem Informasi Perpustakaan Sederhana
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-librysys.site.je-2ea44f?style=for-the-badge&logo=google-chrome&logoColor=white)](https://librysys.site.je/)
+
 Aplikasi berbasis web untuk membantu pengelolaan kegiatan perpustakaan, mulai dari data buku dan anggota hingga transaksi peminjaman dan pengembalian.
+
+🌐 **Akses Aplikasi (Live Demo):** [https://librysys.site.je/](https://librysys.site.je/)
 
 ## Fitur Aplikasi
 
